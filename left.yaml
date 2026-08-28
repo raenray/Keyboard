@@ -1,0 +1,575 @@
+meta:
+  engine: 4.1.0
+  name: dux_extended_left
+  version: 0.1
+
+units:
+  kx: 18
+  ky: 17
+
+
+points:
+  zones:
+
+    # ========================================================
+    # MAIN MATRIX
+    # ========================================================
+
+    matrix:
+      anchor:
+        shift: [50, -100]
+
+      columns:
+
+        pinky:
+          key:
+            spread: 18
+            splay: 15
+            origin: [0, -17]
+            column_net: C0
+
+          rows:
+
+            bottom:
+              bind: [5, 0, 0, 0]
+
+            home:
+              bind: [0, 12, 0, 0]
+
+            top:
+              bind: [0, 8, 5, 0]
+
+            number:
+              bind: [5, 8, 5, 0]
+
+
+        ring:
+          key:
+            spread: 18
+            stagger: 17
+            splay: -10
+            origin: [0, -17]
+            column_net: C1
+
+          rows:
+
+            bottom:
+              bind: [0, 0, 2, 10]
+
+            home:
+              bind: [5, 0, 5, 0]
+
+            top:
+              bind: [0, 6, 0, 0]
+
+            number:
+              bind: 5
+
+
+        middle:
+          key:
+            shift: [0.2, 0]
+            spread: 18
+            stagger: 17/3
+            splay: -5
+            origin: [0, -17]
+            column_net: C2
+
+          rows:
+
+            bottom:
+              bind: [0, 10, 0, 5]
+
+            home:
+              bind: 5
+
+            top:
+              bind: 5
+
+            number:
+              bind: 5
+
+
+        index:
+          key:
+            spread: 18
+            stagger: -17/3
+            splay: -5
+            origin: [0, -17]
+            column_net: C3
+
+          rows:
+
+            bottom:
+              bind: [0, 5, 0, 0]
+
+            home:
+              bind: [5, 0, 5, 0]
+
+            top:
+              bind: [0, 0, 0, 6]
+
+            number:
+              bind: 5
+
+
+        inner:
+          key:
+            spread: 18
+            stagger: -17/6
+            origin: [0, -17]
+            column_net: C4
+
+          rows:
+
+            bottom:
+              bind: [5, 19, 20, 2]
+
+            home:
+              bind: [0, 27, 0, 5]
+
+            top:
+              bind: [0, 0, 5, 5]
+
+            number:
+              bind: 5
+
+
+      rows:
+
+        bottom:
+          padding: 17
+          row_net: R3
+
+        home:
+          padding: 17
+          row_net: R2
+
+        top:
+          padding: 17
+          row_net: R1
+
+        number:
+          padding: 17
+          row_net: R0
+
+
+
+    # ========================================================
+    # THUMB - 1.25U
+    # ========================================================
+
+    thumb:
+      anchor:
+        ref: matrix_inner_bottom
+        shift: [0, -24]
+
+      columns:
+
+        first:
+          key:
+            width: 22.5
+            height: 17
+            column_net: C2
+            splay: -15
+
+        second:
+          key:
+            width: 22.5
+            height: 17
+            column_net: C3
+            spread: 22.5
+            splay: -10
+            origin: [-11.25, -9.5]
+
+        third:
+          key:
+            width: 22.5
+            height: 17
+            column_net: C4
+            spread: 22.5
+            splay: -7
+            origin: [-11.25, -9.5]
+
+      rows:
+
+        only:
+          padding: 17
+          row_net: R4
+          bind: [10, 5, 0, 15]
+
+
+
+    # ========================================================
+    # RIGHT FUNCTION KEYS
+    # ========================================================
+
+    function_right:
+      anchor:
+        ref: matrix_inner_home
+        shift: [27, 0]
+
+      columns:
+
+        function:
+          key:
+            column_net: C5
+
+          rows:
+
+            f2:
+              row_net: R2
+
+            f1:
+              row_net: R1
+
+
+      rows:
+
+        f2:
+          padding: 17
+          bind: 5
+
+        f1:
+          padding: 17
+          bind: 5
+
+
+
+# ============================================================
+# OUTLINES
+# ============================================================
+
+outlines:
+
+  # ----------------------------------------------------------
+  # NORMAL 1U KEYS
+  # ----------------------------------------------------------
+
+  _normal_raw:
+
+    - what: rectangle
+      where: /matrix_.*/
+      bound: true
+      size: [18, 17]
+      corner: 1
+
+    - what: rectangle
+      where: /function_right_.*/
+      bound: true
+      size: [18, 17]
+      corner: 1
+
+
+  # ----------------------------------------------------------
+  # THUMB 1.25U KEYS
+  # ----------------------------------------------------------
+
+  _thumb_raw:
+
+    - what: rectangle
+      where: /thumb_.*/
+      bound: true
+      size: [22.5, 17]
+      corner: 1
+
+
+  # ----------------------------------------------------------
+  # COMBINE
+  # ----------------------------------------------------------
+
+  _raw:
+
+    - what: outline
+      name: _normal_raw
+
+    - what: outline
+      name: _thumb_raw
+
+
+  _first:
+
+    - what: outline
+      name: _raw
+      fillet: 3
+
+
+  _second:
+
+    - what: outline
+      name: _first
+      fillet: 2
+
+
+  _third:
+
+    - what: outline
+      name: _second
+      fillet: 1
+
+
+  board:
+
+    - what: outline
+      name: _third
+      fillet: 0.5
+
+
+  # ----------------------------------------------------------
+  # SWITCH CUTOUTS
+  # ----------------------------------------------------------
+
+  _key_slots:
+
+    - what: rectangle
+      where: true
+      size: 13.8
+
+
+  plate:
+
+    - what: outline
+      name: board
+
+    - what: outline
+      name: _key_slots
+      operation: subtract
+
+
+
+# ============================================================
+# PCB
+# ============================================================
+
+pcbs:
+
+  left:
+
+    template: kicad8
+
+    outlines:
+
+      main:
+        outline: board
+
+
+    footprints:
+
+      # ------------------------------------------------------
+      # CHOC SWITCHES - NORMAL KEYS
+      # ------------------------------------------------------
+
+      switches:
+
+        what: ceoloide/switch_choc_v1_v2
+
+        where:
+          - /matrix_.*/
+          - /function_right_.*/
+
+        params:
+
+          from: "{{column_net}}"
+          to: "{{colrow}}_B"
+
+          include_corner_marks: true
+          include_keycap: true
+
+          keycap_height: 16.5
+          keycap_width: 17.5
+
+          reversible: true
+
+          solder: true
+          hotswap: true
+
+          choc_v1_support: true
+          choc_v2_support: false
+
+          outer_pad_width_front: 2.0
+          outer_pad_width_back: 2.0
+
+
+
+      # ------------------------------------------------------
+      # CHOC SWITCHES - THUMB 1.25U
+      # ------------------------------------------------------
+
+      thumb_switches:
+
+        what: ceoloide/switch_choc_v1_v2
+
+        where: /thumb_.*/
+
+        params:
+
+          from: "{{column_net}}"
+          to: "{{colrow}}_B"
+
+          include_corner_marks: true
+          include_keycap: true
+
+          keycap_height: 16.5
+          keycap_width: 22
+
+          reversible: true
+
+          solder: true
+          hotswap: true
+
+          choc_v1_support: true
+          choc_v2_support: false
+
+          outer_pad_width_front: 2.0
+          outer_pad_width_back: 2.0
+
+
+
+      # ------------------------------------------------------
+      # DIODES
+      # ------------------------------------------------------
+
+      diodes:
+
+        what: ceoloide/diode_tht_sod123
+        where: true
+
+        params:
+
+          from: "{{colrow}}_B"
+          to: "{{row_net}}"
+
+          include_tht: false
+
+          reversible: false
+          side: B
+
+        adjust:
+
+          shift: [7, 0]
+          rotate: 90
+
+
+
+      # ------------------------------------------------------
+      # NICE!NANO
+      # ------------------------------------------------------
+
+      mcu:
+
+        what: ceoloide/mcu_nice_nano
+
+        where:
+          ref: matrix_inner_home
+
+        params:
+
+          P0: DAT
+
+          P21: C0
+          P20: C1
+          P19: C2
+          P18: C3
+          P15: C4
+          P14: C5
+
+          P5: R0
+          P6: R1
+          P7: R2
+          P8: R3
+          P9: R4
+
+          reversible: true
+          include_traces: true
+          show_silk_labels: true
+          show_via_labels: true
+          show_instructions: false
+
+        adjust:
+
+          shift: [19, -8.5]
+
+
+
+      # ------------------------------------------------------
+      # TRRS
+      # ------------------------------------------------------
+
+      trrs:
+
+        what: ceoloide/trrs_pj320a
+
+        where:
+          ref: matrix_inner_home
+
+        params:
+
+          SL: GND
+          R2: DAT
+          TP: VCC
+
+          reversible: true
+          symmetric: true
+
+        adjust:
+
+          shift: [32, 6.5]
+          rotate: -90
+
+
+
+      # ------------------------------------------------------
+      # ORDER NUMBER
+      # ------------------------------------------------------
+
+      jlcpcb_order_number:
+
+        what: ceoloide/utility_text
+
+        where:
+          ref: matrix_middle_bottom
+
+        params:
+
+          text: JLCJLCJLCJLC
+          reversible: true
+
+        adjust:
+
+          shift: [0, -18]
+
+
+
+      # ------------------------------------------------------
+      # LOGO
+      # ------------------------------------------------------
+
+      logo:
+
+        what: ceoloide/utility_ergogen_logo
+
+        where:
+          ref: matrix_middle_bottom
+
+        params:
+
+          scale: 2.5
+          reversible: true
+
+        adjust:
+
+          shift: [0, -23]
+
+
+
+# ============================================================
+# CASE
+# ============================================================
+
+cases:
+
+  plate:
+
+    - what: outline
+      name: plate
+      extrude: 1.6
