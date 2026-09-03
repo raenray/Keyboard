@@ -4,8 +4,8 @@ meta:
   version: 0.1
 
 units:
-  kx: 18
-  ky: 17
+  kx: 19.05
+  ky: 19.05
 
 
 points:
@@ -23,9 +23,9 @@ points:
 
         inner:
           key:
-            spread: 18
+            spread: 19.05
             splay: 5
-            origin: [0, -17]
+            origin: [0, -19.05]
             column_net: C4
 
           rows:
@@ -45,10 +45,10 @@ points:
 
         index:
           key:
-            spread: 18
-            stagger: 17/6
+            spread: 19.05
+            stagger: 19.05/6
             splay: 0
-            origin: [0, -17]
+            origin: [0, -19.05]
             column_net: C3
 
           rows:
@@ -68,11 +68,10 @@ points:
 
         middle:
           key:
-            shift: [-0.2, 0]
-            spread: 18
-            stagger: 17/3
+            spread: 19.05
+            stagger: 19.05/3
             splay: -5
-            origin: [0, -17]
+            origin: [0, -19.05]
             column_net: C2
 
           rows:
@@ -92,10 +91,10 @@ points:
 
         ring:
           key:
-            spread: 18
-            stagger: -17/3
+            spread: 19.05
+            stagger: -19.05/3
             splay: -5
-            origin: [0, -17]
+            origin: [0, -19.05]
             column_net: C1
 
           rows:
@@ -115,10 +114,10 @@ points:
 
         pinky:
           key:
-            spread: 18
-            stagger: -17
+            spread: 19.05
+            stagger: -19.05
             splay: -10
-            origin: [0, -17]
+            origin: [0, -19.05]
             column_net: C0
 
           rows:
@@ -139,25 +138,25 @@ points:
       rows:
 
         bottom:
-          padding: 17
+          padding: 19.05
           row_net: R3
 
         home:
-          padding: 17
+          padding: 19.05
           row_net: R2
 
         top:
-          padding: 17
+          padding: 19.05
           row_net: R1
 
         number:
-          padding: 17
+          padding: 19.05
           row_net: R0
 
 
 
     # ========================================================
-    # RIGHT THUMB - 1.25U
+    # RIGHT THUMB - 1U
     # ========================================================
 
     thumb:
@@ -169,33 +168,49 @@ points:
 
         first:
           key:
-            width: 22.5
+            width: 19.05
+            height: 19.05
             spread: 22.5
             column_net: C2
             splay: 15
 
+          rows:
+            top:
+              skip: true
+
         second:
           key:
-            width: 22.5
+            width: 19.05
+            height: 19.05
             spread: -22.5
             column_net: C3
             splay: 10
-            origin: [11.25, -9.5]
+            origin: [9.525, -9.525]
 
         third:
           key:
-            width: 22.5
+            width: 19.05
+            height: 19.05
             spread: -22.5
             column_net: C4
             splay: 7
-            origin: [11.25, -9.5]
+            origin: [9.525, -9.525]
+
+          rows:
+            top:
+              skip: true
 
       rows:
 
         only:
-          padding: 17
+          padding: 19.05
           row_net: R4
           bind: [10, 15, 0, 5]
+
+        top:
+          padding: 19.05
+          row_net: R5
+          bind: 5
 
 
 
@@ -209,7 +224,7 @@ points:
     function_left:
       anchor:
         ref: matrix_inner_home
-        shift: [-27, 0]
+        shift: [-28.575, 0]
 
       columns:
 
@@ -229,11 +244,11 @@ points:
       rows:
 
         f2:
-          padding: 17
+          padding: 19.05
           bind: 5
 
         f1:
-          padding: 17
+          padding: 19.05
           bind: 5
 
 
@@ -268,7 +283,7 @@ points:
 
         middle:
           key:
-            spread: 18
+            spread: 19.05
             column_net: C1
 
           rows:
@@ -282,7 +297,7 @@ points:
 
         right:
           key:
-            spread: 18
+            spread: 19.05
             column_net: C2
 
           rows:
@@ -297,11 +312,11 @@ points:
       rows:
 
         bottom:
-          padding: 17
+          padding: 19.05
           bind: 5
 
         top:
-          padding: 17
+          padding: 19.05
           bind: 5
 
 
@@ -317,7 +332,7 @@ outlines:
     - what: rectangle
       where: true
       bound: true
-      size: [18, 17]
+      size: [19.05, 19.05]
       corner: 1
 
 
@@ -353,7 +368,7 @@ outlines:
 
     - what: rectangle
       where: true
-      size: 13.8
+      size: 14
 
 
   plate:
@@ -386,12 +401,12 @@ pcbs:
     footprints:
 
       # ------------------------------------------------------
-      # CHOC SWITCHES
+      # MX SWITCHES
       # ------------------------------------------------------
 
       switches:
 
-        what: ceoloide/switch_choc_v1_v2
+        what: ceoloide/switch_mx
         where: true
 
         params:
@@ -402,16 +417,13 @@ pcbs:
           include_corner_marks: true
           include_keycap: true
 
-          keycap_height: 16.5
-          keycap_width: 17.5
+          keycap_height: 18
+          keycap_width: 18
 
           reversible: true
 
           solder: true
           hotswap: true
-
-          choc_v1_support: true
-          choc_v2_support: false
 
           outer_pad_width_front: 2.0
           outer_pad_width_back: 2.0

@@ -4,8 +4,8 @@ meta:
   version: 0.1
 
 units:
-  kx: 18
-  ky: 17
+  kx: 19.05
+  ky: 19.05
 
 
 points:
@@ -23,9 +23,9 @@ points:
 
         pinky:
           key:
-            spread: 18
+            spread: 19.05
             splay: 15
-            origin: [0, -17]
+            origin: [0, -19.05]
             column_net: C0
 
           rows:
@@ -45,10 +45,10 @@ points:
 
         ring:
           key:
-            spread: 18
-            stagger: 17
+            spread: 19.05
+            stagger: 19.05
             splay: -10
-            origin: [0, -17]
+            origin: [0, -19.05]
             column_net: C1
 
           rows:
@@ -68,11 +68,10 @@ points:
 
         middle:
           key:
-            shift: [0.2, 0]
-            spread: 18
-            stagger: 17/3
+            spread: 19.05
+            stagger: 19.05/3
             splay: -5
-            origin: [0, -17]
+            origin: [0, -19.05]
             column_net: C2
 
           rows:
@@ -92,10 +91,10 @@ points:
 
         index:
           key:
-            spread: 18
-            stagger: -17/3
+            spread: 19.05
+            stagger: -19.05/3
             splay: -5
-            origin: [0, -17]
+            origin: [0, -19.05]
             column_net: C3
 
           rows:
@@ -115,9 +114,9 @@ points:
 
         inner:
           key:
-            spread: 18
-            stagger: -17/6
-            origin: [0, -17]
+            spread: 19.05
+            stagger: -19.05/6
+            origin: [0, -19.05]
             column_net: C4
 
           rows:
@@ -138,25 +137,25 @@ points:
       rows:
 
         bottom:
-          padding: 17
+          padding: 19.05
           row_net: R3
 
         home:
-          padding: 17
+          padding: 19.05
           row_net: R2
 
         top:
-          padding: 17
+          padding: 19.05
           row_net: R1
 
         number:
-          padding: 17
+          padding: 19.05
           row_net: R0
 
 
 
     # ========================================================
-    # THUMB - 1.25U
+    # THUMB - 1U
     # ========================================================
 
     thumb:
@@ -168,35 +167,48 @@ points:
 
         first:
           key:
-            width: 22.5
-            height: 17
+            width: 19.05
+            height: 19.05
             column_net: C2
             splay: -15
 
+          rows:
+            top:
+              skip: true
+
         second:
           key:
-            width: 22.5
-            height: 17
+            width: 19.05
+            height: 19.05
             column_net: C3
             spread: 22.5
             splay: -10
-            origin: [-11.25, -9.5]
+            origin: [-9.525, -9.525]
 
         third:
           key:
-            width: 22.5
-            height: 17
+            width: 19.05
+            height: 19.05
             column_net: C4
             spread: 22.5
             splay: -7
-            origin: [-11.25, -9.5]
+            origin: [-9.525, -9.525]
+
+          rows:
+            top:
+              skip: true
 
       rows:
 
         only:
-          padding: 17
+          padding: 19.05
           row_net: R4
           bind: [10, 5, 0, 15]
+
+        top:
+          padding: 19.05
+          row_net: R5
+          bind: 5
 
 
 
@@ -207,7 +219,7 @@ points:
     function_right:
       anchor:
         ref: matrix_inner_home
-        shift: [27, 0]
+        shift: [28.575, 0]
 
       columns:
 
@@ -227,11 +239,11 @@ points:
       rows:
 
         f2:
-          padding: 17
+          padding: 19.05
           bind: 5
 
         f1:
-          padding: 17
+          padding: 19.05
           bind: 5
 
 
@@ -251,18 +263,18 @@ outlines:
     - what: rectangle
       where: /matrix_.*/
       bound: true
-      size: [18, 17]
+      size: [19.05, 19.05]
       corner: 1
 
     - what: rectangle
       where: /function_right_.*/
       bound: true
-      size: [18, 17]
+      size: [19.05, 19.05]
       corner: 1
 
 
   # ----------------------------------------------------------
-  # THUMB 1.25U KEYS
+  # THUMB 1U KEYS
   # ----------------------------------------------------------
 
   _thumb_raw:
@@ -270,7 +282,7 @@ outlines:
     - what: rectangle
       where: /thumb_.*/
       bound: true
-      size: [22.5, 17]
+      size: [19.05, 19.05]
       corner: 1
 
 
@@ -323,7 +335,7 @@ outlines:
 
     - what: rectangle
       where: true
-      size: 13.8
+      size: 14
 
 
   plate:
@@ -356,12 +368,12 @@ pcbs:
     footprints:
 
       # ------------------------------------------------------
-      # CHOC SWITCHES - NORMAL KEYS
+      # MX SWITCHES - NORMAL KEYS
       # ------------------------------------------------------
 
       switches:
 
-        what: ceoloide/switch_choc_v1_v2
+        what: ceoloide/switch_mx
 
         where:
           - /matrix_.*/
@@ -375,16 +387,13 @@ pcbs:
           include_corner_marks: true
           include_keycap: true
 
-          keycap_height: 16.5
-          keycap_width: 17.5
+          keycap_height: 18
+          keycap_width: 18
 
           reversible: true
 
           solder: true
           hotswap: true
-
-          choc_v1_support: true
-          choc_v2_support: false
 
           outer_pad_width_front: 2.0
           outer_pad_width_back: 2.0
@@ -392,12 +401,12 @@ pcbs:
 
 
       # ------------------------------------------------------
-      # CHOC SWITCHES - THUMB 1.25U
+      # MX SWITCHES - THUMB 1U
       # ------------------------------------------------------
 
       thumb_switches:
 
-        what: ceoloide/switch_choc_v1_v2
+        what: ceoloide/switch_mx
 
         where: /thumb_.*/
 
@@ -409,16 +418,13 @@ pcbs:
           include_corner_marks: true
           include_keycap: true
 
-          keycap_height: 16.5
-          keycap_width: 22
+          keycap_height: 18
+          keycap_width: 18
 
           reversible: true
 
           solder: true
           hotswap: true
-
-          choc_v1_support: true
-          choc_v2_support: false
 
           outer_pad_width_front: 2.0
           outer_pad_width_back: 2.0
@@ -478,6 +484,7 @@ pcbs:
           P7: R2
           P8: R3
           P9: R4
+          P10: R5
 
           reversible: true
           include_traces: true
