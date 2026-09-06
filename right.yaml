@@ -12,7 +12,7 @@ points:
   zones:
 
     # ========================================================
-    # RIGHT MAIN MATRIX
+    # RIGHT 10U x 5 ROW LAYOUT
     # ========================================================
 
     matrix:
@@ -24,13 +24,12 @@ points:
         inner:
           key:
             spread: 19.05
-            splay: 5
-            origin: [0, -19.05]
             column_net: C4
 
           rows:
 
             bottom:
+              skip: true
               bind: [5, 2, 20, 19]
 
             home:
@@ -46,14 +45,12 @@ points:
         index:
           key:
             spread: 19.05
-            stagger: 19.05/6
-            splay: 0
-            origin: [0, -19.05]
             column_net: C3
 
           rows:
 
             bottom:
+              skip: true
               bind: [0, 0, 0, 5]
 
             home:
@@ -69,14 +66,12 @@ points:
         middle:
           key:
             spread: 19.05
-            stagger: 19.05/3
-            splay: -5
-            origin: [0, -19.05]
             column_net: C2
 
           rows:
 
             bottom:
+              skip: true
               bind: [0, 5, 0, 10]
 
             home:
@@ -92,14 +87,12 @@ points:
         ring:
           key:
             spread: 19.05
-            stagger: -19.05/3
-            splay: -5
-            origin: [0, -19.05]
             column_net: C1
 
           rows:
 
             bottom:
+              skip: true
               bind: [0, 10, 2, 0]
 
             home:
@@ -115,14 +108,12 @@ points:
         pinky:
           key:
             spread: 19.05
-            stagger: -19.05
-            splay: -10
-            origin: [0, -19.05]
             column_net: C0
 
           rows:
 
             bottom:
+              skip: true
               bind: [5, 0, 0, 0]
 
             home:
@@ -133,6 +124,65 @@ points:
 
             number:
               bind: [5, 0, 5, 8]
+
+
+        outer:
+          key:
+            spread: 19.05
+            column_net: C5
+
+          rows:
+            bottom:
+              skip: true
+
+
+        far_outer:
+          key:
+            spread: 19.05
+            column_net: C6
+
+          rows:
+            bottom:
+              skip: true
+
+
+        extra_outer:
+          key:
+            spread: 19.05
+            column_net: C7
+
+          rows:
+            bottom:
+              skip: true
+
+
+        column8:
+          key:
+            spread: 19.05
+            column_net: C8
+
+          rows:
+            bottom:
+              skip: true
+
+            top:
+              skip: true
+
+
+        column9:
+          key:
+            spread: 19.05
+            column_net: C9
+
+          rows:
+            bottom:
+              skip: true
+
+            home:
+              skip: true
+
+            top:
+              skip: true
 
 
       rows:
@@ -153,171 +203,137 @@ points:
           padding: 19.05
           row_net: R0
 
+        extra:
+          padding: 19.05
+          row_net: R4
 
 
     # ========================================================
-    # RIGHT THUMB - 1U
+    # BOTTOM ROW
     # ========================================================
 
-    thumb:
+    bottom_left:
       anchor:
-        ref: matrix_inner_bottom
-        shift: [0, -24]
+        ref: matrix_inner_home
+        shift: [9.525, -19.05]
 
       columns:
 
-        first:
+        space:
           key:
-            width: 19.05
-            height: 19.05
-            spread: 22.5
+            width: 37.05
+            height: 18
+            keycap_width: 37.05
+            keycap_height: 18
+            column_net: C0
+
+        shift:
+          key:
+            width: 32.2875
+            height: 18
+            keycap_width: 32.2875
+            keycap_height: 18
+            spread: 35.71875
+            column_net: C1
+
+        ctrl:
+          key:
+            width: 22.7625
+            height: 18
+            keycap_width: 22.7625
+            keycap_height: 18
+            spread: 28.575
             column_net: C2
-            splay: 15
 
-          rows:
-            top:
-              skip: true
-
-        second:
+        alt:
           key:
-            width: 19.05
-            height: 19.05
-            spread: -22.5
+            width: 18
+            height: 18
+            keycap_width: 18
+            keycap_height: 18
+            spread: 21.43125
             column_net: C3
-            splay: 10
-            origin: [9.525, -9.525]
 
-        third:
+        left:
           key:
-            width: 19.05
-            height: 19.05
-            spread: -22.5
+            width: 18
+            height: 18
+            keycap_width: 18
+            keycap_height: 18
+            spread: 19.05
             column_net: C4
-            splay: 7
-            origin: [9.525, -9.525]
 
-          rows:
-            top:
-              skip: true
+        down:
+          key:
+            width: 18
+            height: 18
+            keycap_width: 18
+            keycap_height: 18
+            spread: 19.05
+            column_net: C5
+
+        right:
+          key:
+            width: 18
+            height: 18
+            keycap_width: 18
+            keycap_height: 18
+            spread: 19.05
+            column_net: C6
 
       rows:
 
         only:
           padding: 19.05
-          row_net: R4
-          bind: [10, 15, 0, 5]
-
-        top:
-          padding: 19.05
-          row_net: R5
-          bind: 5
-
+          row_net: R3
 
 
     # ========================================================
-    # LEFT FUNCTION KEYS
-    #
-    # F1
-    # F2
+    # BACKSPACE - 2U
     # ========================================================
 
-    function_left:
+    backspace:
       anchor:
-        ref: matrix_inner_home
-        shift: [-28.575, 0]
+        ref: matrix_extra_outer_top
+        shift: [28.575, 0]
 
       columns:
-
-        function:
+        key:
           key:
-            column_net: C5
-
-          rows:
-
-            f2:
-              row_net: R2
-
-            f1:
-              row_net: R1
-
+            width: 37.05
+            height: 18
+            keycap_width: 37.05
+            keycap_height: 18
+            column_net: C8
 
       rows:
-
-        f2:
+        only:
           padding: 19.05
-          bind: 5
-
-        f1:
-          padding: 19.05
-          bind: 5
-
+          row_net: R1
 
 
     # ========================================================
-    # ARROW CLUSTER
-    #
-    #        ↑
-    #
-    #     ←  ↓  →
+    # ENTER - VERTICAL 2U
     # ========================================================
 
-    arrows:
+    enter:
       anchor:
-        ref: matrix_pinky_bottom
-        shift: [20, -22]
+        ref: matrix_column8_home
+        shift: [19.05, -9.525]
 
       columns:
-
-        left:
+        key:
           key:
-            column_net: C0
-
-          rows:
-
-            bottom:
-              row_net: R5
-
-            top:
-              skip: true
-
-
-        middle:
-          key:
-            spread: 19.05
-            column_net: C1
-
-          rows:
-
-            bottom:
-              row_net: R5
-
-            top:
-              row_net: R4
-
-
-        right:
-          key:
-            spread: 19.05
-            column_net: C2
-
-          rows:
-
-            bottom:
-              row_net: R5
-
-            top:
-              skip: true
-
+            width: 18
+            height: 37.05
+            keycap_width: 18
+            keycap_height: 37.05
+            column_net: C9
 
       rows:
-
-        bottom:
+        only:
           padding: 19.05
-          bind: 5
-
-        top:
-          padding: 19.05
-          bind: 5
+          row_net: R2
 
 
 
@@ -327,13 +343,54 @@ points:
 
 outlines:
 
-  _raw:
+  _normal_raw:
 
     - what: rectangle
-      where: true
+      where: /matrix_.*/
       bound: true
       size: [19.05, 19.05]
       corner: 1
+
+    - what: rectangle
+      where: /bottom_left_space_.*/
+      bound: true
+      size: [38.1, 19.05]
+      corner: 1
+
+    - what: rectangle
+      where: /bottom_left_shift_.*/
+      bound: true
+      size: [33.3375, 19.05]
+      corner: 1
+
+    - what: rectangle
+      where: /bottom_left_ctrl_.*/
+      bound: true
+      size: [23.8125, 19.05]
+      corner: 1
+
+    - what: rectangle
+      where: /bottom_left_(alt|left|down|right)_.*/
+      bound: true
+      size: [19.05, 19.05]
+      corner: 1
+
+    - what: rectangle
+      where: /backspace_.*/
+      bound: true
+      size: [38.1, 19.05]
+      corner: 1
+
+    - what: rectangle
+      where: /enter_.*/
+      bound: true
+      size: [19.05, 38.1]
+      corner: 1
+
+  _raw:
+
+    - what: outline
+      name: _normal_raw
 
 
   _first:
@@ -401,13 +458,15 @@ pcbs:
     footprints:
 
       # ------------------------------------------------------
-      # MX SWITCHES
+      # MX SWITCHES - NORMAL KEYS
       # ------------------------------------------------------
 
       switches:
 
         what: ceoloide/switch_mx
-        where: true
+
+        where:
+          - /matrix_.*/
 
         params:
 
@@ -419,6 +478,39 @@ pcbs:
 
           keycap_height: 18
           keycap_width: 18
+
+          reversible: true
+
+          solder: true
+          hotswap: true
+
+          outer_pad_width_front: 2.0
+          outer_pad_width_back: 2.0
+
+
+      # ------------------------------------------------------
+      # MX SWITCHES - CUSTOM SIZES
+      # ------------------------------------------------------
+
+      bottom_left_switches:
+
+        what: ceoloide/switch_mx
+
+        where:
+          - /bottom_left_.*/
+          - /backspace_.*/
+          - /enter_.*/
+
+        params:
+
+          from: "{{column_net}}"
+          to: "{{colrow}}_B"
+
+          include_corner_marks: true
+          include_keycap: true
+
+          keycap_height: "{{keycap_height}}"
+          keycap_width: "{{keycap_width}}"
 
           reversible: true
 
@@ -477,13 +569,16 @@ pcbs:
           P18: C3
           P15: C4
           P14: C5
+          P16: C6
+          P1: C7
+          P2: C8
+          P3: C9
 
           P5: R0
           P6: R1
           P7: R2
           P8: R3
           P9: R4
-          P10: R5
 
           reversible: true
           include_traces: true
@@ -534,7 +629,7 @@ pcbs:
         what: ceoloide/utility_text
 
         where:
-          ref: matrix_middle_bottom
+          ref: bottom_left_shift_only
 
         params:
 
@@ -556,7 +651,7 @@ pcbs:
         what: ceoloide/utility_ergogen_logo
 
         where:
-          ref: matrix_middle_bottom
+          ref: bottom_left_shift_only
 
         params:
 

@@ -155,7 +155,7 @@ points:
 
 
     # ========================================================
-    # THUMB - 1U
+    # THUMB - 1.25U
     # ========================================================
 
     thumb:
@@ -167,7 +167,7 @@ points:
 
         first:
           key:
-            width: 19.05
+            width: 23.8125
             height: 19.05
             column_net: C2
             splay: -15
@@ -178,21 +178,21 @@ points:
 
         second:
           key:
-            width: 19.05
+            width: 23.8125
             height: 19.05
             column_net: C3
-            spread: 22.5
+            spread: 23.8125
             splay: -10
-            origin: [-9.525, -9.525]
+            origin: [-11.90625, -9.525]
 
         third:
           key:
-            width: 19.05
+            width: 23.8125
             height: 19.05
             column_net: C4
-            spread: 22.5
+            spread: 23.8125
             splay: -7
-            origin: [-9.525, -9.525]
+            origin: [-11.90625, -9.525]
 
           rows:
             top:
@@ -274,7 +274,7 @@ outlines:
 
 
   # ----------------------------------------------------------
-  # THUMB 1U KEYS
+  # THUMB 1.25U KEYS
   # ----------------------------------------------------------
 
   _thumb_raw:
@@ -282,7 +282,7 @@ outlines:
     - what: rectangle
       where: /thumb_.*/
       bound: true
-      size: [19.05, 19.05]
+      size: [23.8125, 19.05]
       corner: 1
 
 
@@ -401,7 +401,7 @@ pcbs:
 
 
       # ------------------------------------------------------
-      # MX SWITCHES - THUMB 1U
+      # MX SWITCHES - THUMB 1.25U
       # ------------------------------------------------------
 
       thumb_switches:
@@ -419,7 +419,7 @@ pcbs:
           include_keycap: true
 
           keycap_height: 18
-          keycap_width: 18
+          keycap_width: 22.7625
 
           reversible: true
 

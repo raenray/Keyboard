@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>左手键盘布局</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #202124; font: 16px monospace; }
+    .keyboard { --u: 64px; display: grid; grid-template-columns: repeat(7, var(--u)); grid-template-rows: repeat(5, var(--u)); padding: 8px; }
+    .key { margin: 2px; display: grid; place-items: center; box-sizing: border-box; border: 1px solid #ddd; border-radius: 5px; background: #292a2d; }
+  </style>
+</head>
+<body>
+  <main class="keyboard" aria-label="左手键盘布局">
+    <div class="key">Esc</div><div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><span></span><span></span>
+    <div class="key">·</div><div class="key">Q</div><div class="key">W</div><div class="key">E</div><div class="key">R</div><div class="key">↑</div><span></span>
+    <div class="key">Tab</div><div class="key">A</div><div class="key">S</div><div class="key">D</div><div class="key">F</div><div class="key">↓</div><span></span>
+    <div class="key">Fn</div><div class="key">Z</div><div class="key">X</div><div class="key">C</div><div class="key">V</div><div class="key">Fn</div><span></span>
+    <div class="key">Fn</div><span></span><span></span><span></span><div class="key">Sh</div><div class="key">Ct</div><div class="key">Win</div>
+  </main>
+</body>
+</html>

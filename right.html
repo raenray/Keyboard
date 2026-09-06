@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>右手键盘布局</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #202124; font: 16px monospace; }
+    .keyboard { --u: 64px; width: calc(10 * var(--u)); padding: 8px; }
+    .row { display: flex; height: var(--u); }
+    .bottom { display: grid; grid-template-columns: repeat(40, calc(var(--u) / 4)); grid-template-rows: repeat(2, var(--u)); }
+    .key { margin: 2px; display: grid; place-items: center; box-sizing: border-box; border: 1px solid #ddd; border-radius: 5px; background: #292a2d; }
+    .row .u1 { width: var(--u); }
+    .row .u2 { width: calc(2 * var(--u)); }
+    .bottom .u1 { grid-column: span 4; }
+    .bottom .u125 { grid-column: span 5; }
+    .bottom .u175 { grid-column: span 7; }
+    .bottom .u2 { grid-column: span 8; }
+    .r4 { grid-row: 1; }
+    .r5 { grid-row: 2; }
+    .enter { grid-column: 37 / span 4; grid-row: 1 / span 2; }
+  </style>
+</head>
+<body>
+  <main class="keyboard" aria-label="右手键盘布局">
+    <div class="row">
+      <div class="key u1">Fn</div><div class="key u1">5</div><div class="key u1">6</div><div class="key u1">7</div><div class="key u1">8</div><div class="key u1">9</div><div class="key u1">0</div><div class="key u1">-</div><div class="key u1">=</div><div class="key u1">UP</div>
+    </div>
+    <div class="row">
+      <div class="key u1">Fn</div><div class="key u1">T</div><div class="key u1">Y</div><div class="key u1">U</div><div class="key u1">I</div><div class="key u1">O</div><div class="key u1">P</div><div class="key u1">[</div><div class="key u1">]</div><div class="key u1">Dn</div>
+    </div>
+    <div class="row">
+      <div class="key u1">Fn</div><div class="key u1">G</div><div class="key u1">H</div><div class="key u1">J</div><div class="key u1">K</div><div class="key u1">L</div><div class="key u1">;</div><div class="key u1">'</div><div class="key u2">Backspace</div>
+    </div>
+    <div class="bottom">
+      <div class="key u1 r4">Fn</div><div class="key u1 r4">B</div><div class="key u1 r4">N</div><div class="key u1 r4">M</div><div class="key u1 r4">,</div><div class="key u1 r4">.</div><div class="key u1 r4">/</div><div class="key u1 r4">↑</div><div class="key u1 r4" aria-label="空白键"></div>
+      <div class="key u2 r5">Space</div><div class="key u175 r5">Shift</div><div class="key u125 r5">Ctrl</div><div class="key u1 r5">Alt</div><div class="key u1 r5">←</div><div class="key u1 r5">↓</div><div class="key u1 r5">→</div>
+      <div class="key enter">Enter</div>
+    </div>
+  </main>
+</body>
+</html>
